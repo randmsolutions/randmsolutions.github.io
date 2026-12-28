@@ -30,20 +30,22 @@
   .spiel > img { display: block; width: 100%; height: auto; }
   .inhalt { padding: 0 18px 22px; }
   .icon { width: 92px; height: 92px; border-radius: 21px; border: 3px solid #e9b84f; margin-top: -48px; position: relative; }
-  h1 { font-size: 1.95rem; line-height: 1.1; margin: .55rem 0 .15rem; font-weight: 900; color: #ffd968; }
+  .name { font-size: 1.95rem; line-height: 1.1; margin: .55rem 0 .15rem; font-weight: 900; color: #ffd968; }
   .tag { margin: 0 0 1rem; }
-  .knopf { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 62px; border-radius: 22px; padding: 10px 18px; margin: 10px 0 0; text-decoration: none; color: #fff; font-weight: 800; font-size: 1.12rem;
-    background: linear-gradient(#45c3ab, #1f8a77); border: 3px solid #f4cf74; box-shadow: 0 6px 0 #6f420c; }
-  .knopf:active { transform: translateY(4px); box-shadow: 0 2px 0 #6f420c; }
-  .knopf svg { width: 26px; height: 26px; flex: none; }
+  /* Offizielle Store-Abzeichen, gleiche sichtbare Höhe: das Google-Bild hat oben und unten durchsichtigen Rand (192 von 250 px sichtbar) */
+  .laeden { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 4px; }
+  .laeden a { display: inline-block; line-height: 0; border-radius: 12px; }
+  .google { height: 78px; width: auto; margin: -9px 0; }
+  .apple { height: 60px; width: auto; }
+  @media (max-width: 430px) { .laeden.beide { flex-wrap: nowrap; gap: 8px; } .laeden.beide .google { height: 60px; margin: -7px 0; } .laeden.beide .apple { height: 46px; } }
+  .laeden.einer .google { height: 94px; margin: -11px 0; }
+  .laeden.einer .apple { height: 72px; }
   a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .klein { font-size: .9rem; margin: .95rem 0 0; color: #d6d0ff; }
-  .planer { margin-top: 18px; border-radius: 28px; background: #14161f; border: 3px solid #35b26a; box-shadow: 0 14px 34px rgba(0,0,0,0.4); padding: 18px; }
-  .planer .kopf { display: flex; align-items: center; gap: 16px; text-align: left; }
-  .planer img { width: 76px; height: 76px; border-radius: 18px; flex: none; }
-  .planer h2 { margin: 0; font-size: 1.3rem; line-height: 1.2; color: #fff; font-weight: 900; }
-  .planer p { margin: .25rem 0 0; color: #cfd6e4; font-size: .98rem; }
-  h2 { font-size: 1.05rem; margin: 1.7rem 4px .6rem; color: #c9c4ff; font-weight: 700; }
+  .planer { margin-top: 18px; background: #11131c; border-color: #35b26a; }
+  .planer .icon { border-color: #35b26a; background: #14161f; }
+  .planer .name { color: #fff; font-size: 1.6rem; }
+  h2:not(.name) { font-size: 1.05rem; margin: 1.7rem 4px .6rem; color: #c9c4ff; font-weight: 700; }
   .liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .liste a { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 20px; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,217,104,0.42); color: #fff6dc; text-decoration: none; }
   .liste a:hover { background: rgba(255,255,255,0.14); }
@@ -62,20 +64,28 @@
     <img src="titelbild.jpg" alt="Eine schwebende Insel aus Little Everlands" width="960" height="558">
     <div class="inhalt">
       <img class="icon" src="everlands.png" alt="" width="92" height="92">
-      <h1>Little Everlands</h1>
+      <h1 class="name">Little Everlands</h1>
       <p class="tag">Dreh die Welt, finde den Weg.</p>
-      <a class="knopf" id="android" href="https://play.google.com/store/apps/details?id=de.randmsolutions.wanderworlds">
-        <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 2.6v18.8c0 .7.8 1.1 1.4.7l15-9.3c.6-.4.6-1.2 0-1.6l-15-9.3C4.800 1.500 4 1.900 4 2.600z"/></svg>Bei Google Play laden</a>
-      <a class="knopf" id="iphone" href="https://apps.apple.com/de/app/id6847603597">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10.500l5 5 5-5M4.500 20.500h15"/></svg>Im App Store laden</a>
+      <div class="laeden beide">
+        <a class="android" href="https://play.google.com/store/apps/details?id=de.randmsolutions.wanderworlds"><img class="google" src="../badges/google-play-de.png" alt="Little Everlands bei Google Play laden"></a>
+        <a class="iphone" href="https://apps.apple.com/de/app/id6847603597"><img class="apple" src="../badges/app-store-de.svg" alt="Little Everlands im App Store laden"></a>
+      </div>
       <p class="klein">Kostenlos. Keine Werbung zwischen den Leveln.</p>
     </div>
   </section>
 
-  <section class="planer">
-    <div class="kopf"><img src="haushaltsplaner.png" alt="" width="76" height="76">
-      <div><h2>Dein Schulden und Haushaltsplaner</h2><p>Schulden im Blick. Budget im Griff.</p></div></div>
-    <a class="knopf" href="/schulden-haushaltsplaner/">Planer kostenlos laden</a>
+  <section class="spiel planer">
+    <img src="planerbild.jpg" alt="Drei Ansichten aus dem Haushaltsplaner" width="960" height="558">
+    <div class="inhalt">
+      <img class="icon" src="haushaltsplaner.png" alt="" width="92" height="92">
+      <h2 class="name">Dein Schulden und Haushaltsplaner</h2>
+      <p class="tag">Schulden im Blick. Budget im Griff.</p>
+      <div class="laeden beide">
+        <a class="android" href="https://play.google.com/store/apps/details?id=de.randmsolutions.schuldenundhaushaltsplaner"><img class="google" src="../badges/google-play-de.png" alt="Haushaltsplaner bei Google Play laden"></a>
+        <a class="iphone" href="https://apps.apple.com/de/app/dein-schulden-haushaltsplaner/id6839928809"><img class="apple" src="../badges/app-store-de.svg" alt="Haushaltsplaner im App Store laden"></a>
+      </div>
+      <p class="klein">Kostenlos. Ohne Abo, ohne Bankverbindung.</p>
+    </div>
   </section>
 
   <h2>Mehr von uns</h2>
@@ -87,10 +97,13 @@
 </main>
 <footer><a href="/impressum.html">Impressum</a><a href="/little-everlands/datenschutz.html">Datenschutz</a></footer>
 <script>
-  // Ein Handy bekommt nur den Knopf für seinen eigenen Store, am Computer stehen beide da
+  // Ein Handy bekommt nur das Abzeichen seines eigenen Stores (dafür größer), am Computer stehen beide da
   var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
-  if (/android/i.test(ua)) document.getElementById('iphone').hidden = true;
-  else if (ios) document.getElementById('android').hidden = true;
+  var weg = /android/i.test(ua) ? 'iphone' : (ios ? 'android' : '');
+  if (weg) {
+    document.querySelectorAll('.' + weg).forEach(function (e) { e.hidden = true; });
+    document.querySelectorAll('.laeden').forEach(function (e) { e.className = 'laeden einer'; });
+  }
 </script>
 </body>
 </html>
